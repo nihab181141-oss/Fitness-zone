@@ -1,9 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'standalone',
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  ...(process.env.VERCEL ? {} : { output: 'standalone' }),
   images: {
     unoptimized: true,
   },

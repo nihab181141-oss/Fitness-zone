@@ -11,14 +11,10 @@ import {
   MapPin,
   Menu,
   MessageCircle,
-  Percent,
-  Sparkles,
-  Users2,
-  X
+  X,
 } from 'lucide-react'
 import BrandLogo from '@/components/BrandLogo'
 
-// Centralized verified business information for Fitness Zone Rajshahi
 export const BUSINESS_INFO = {
   brand: 'Fitness Zone Rajshahi',
   tagline: 'Premier Dual-Branch Gym in Rajshahi',
@@ -33,6 +29,7 @@ export const BUSINESS_INFO = {
 export const BRANCHES = [
   {
     id: 'new-market',
+    code: '01',
     name: 'New Market Branch',
     shortName: 'New Market',
     address:
@@ -42,14 +39,15 @@ export const BRANCHES = [
     mapUrl:
       'https://www.google.com/maps/search/?api=1&query=Fitness+Zone+Bangali+Bhoj+Building+New+Market+Rajshahi',
     features: [
-      'Dual-Branch access included',
-      'Free steam bath facilities',
+      'Dual-branch access included with every admission',
+      'Complimentary steam bath chamber',
       'Dedicated female-only workout hours',
       'Full strength & cardiovascular zone',
     ],
   },
   {
     id: 'bhadra',
+    code: '02',
     name: 'Bhadra Branch',
     shortName: 'Bhadra More',
     address:
@@ -59,8 +57,8 @@ export const BRANCHES = [
     mapUrl:
       'https://www.google.com/maps/search/?api=1&query=Fitness+Zone+Ismail+Heights+Tasty+Treat+Bhadra+More+Rajshahi',
     features: [
-      'Dual-Branch access included',
-      'Free steam bath facilities',
+      'Dual-branch access included with every admission',
+      'Complimentary steam bath chamber',
       'Dedicated female-only workout hours',
       'Advanced conditioning & weight room',
     ],
@@ -75,7 +73,7 @@ export const MEMBERSHIP_PACKAGES = [
     totalPrice: 'BDT 3,200',
     priceNumber: 3200,
     featured: false,
-    badge: 'Standard Starter',
+    tag: 'Starter Plan',
     description: 'Ideal starting plan for individuals building routine.',
     breakdown: [
       { label: 'Admission Fee', amount: 'BDT 2,000' },
@@ -96,7 +94,7 @@ export const MEMBERSHIP_PACKAGES = [
     totalPrice: 'BDT 4,200',
     priceNumber: 4200,
     featured: false,
-    badge: 'Quarterly Value',
+    tag: 'Quarterly Cycle',
     description: 'Reduced admission fee for a focused 90-day progress cycle.',
     breakdown: [
       { label: 'Admission Fee', amount: 'BDT 1,000' },
@@ -116,8 +114,8 @@ export const MEMBERSHIP_PACKAGES = [
     duration: '6 Months',
     totalPrice: 'BDT 6,500',
     priceNumber: 6500,
-    featured: false,
-    badge: 'Most Popular',
+    featured: true,
+    tag: 'Most Popular',
     description: 'Exceptional value with admission reduced to just BDT 300.',
     breakdown: [
       { label: 'Admission Fee', amount: 'BDT 300' },
@@ -139,9 +137,9 @@ export const MEMBERSHIP_PACKAGES = [
     totalPrice: 'BDT 11,000',
     priceNumber: 11000,
     featured: false,
-    badge: 'Best Annual Value',
-    description: 'Full year of unrestricted fitness and premium health perks.',
-    breakdown: null, // Exact pricing rule: do not invent breakdowns
+    tag: 'Annual Value',
+    description: 'Full year of unrestricted fitness and recovery privileges.',
+    breakdown: null,
     features: [
       'Access to BOTH New Market & Bhadra branches',
       'Free steam bath facilities at both locations',
@@ -156,9 +154,9 @@ export const MEMBERSHIP_PACKAGES = [
     totalPrice: 'BDT 50,000',
     priceNumber: 50000,
     featured: false,
-    badge: 'Ultimate Tier',
+    tag: 'Permanent Tier',
     description: 'Permanent admission and lifetime membership privileges.',
-    breakdown: null, // Exact pricing rule: do not invent breakdowns
+    breakdown: null,
     features: [
       'Permanent lifetime access to BOTH branches',
       'Unlimited free steam bath facilities',
@@ -181,7 +179,7 @@ export const SCHEDULES = {
       { period: 'Afternoon Session', time: '12:30 PM – 5:00 PM' },
     ],
   },
-  'bhadra': {
+  bhadra: {
     branchName: 'Bhadra Branch',
     location: 'Ismail Heights Building (Tasty Treat), Bhadra More',
     combined: [
@@ -197,42 +195,42 @@ export const SCHEDULES = {
 export const DISCOUNT_PARTNERS = [
   {
     name: 'Kazi Castle',
-    discount: '10–50% discount',
+    discount: '10–50% off',
     category: 'Dining & Hospitality',
   },
   {
     name: 'Aurora — All Branches',
-    discount: '15% discount',
+    discount: '15% off',
     category: 'Lifestyle & Retail',
   },
   {
     name: 'Ibn Sina',
-    discount: '35% discount',
+    discount: '35% off',
     category: 'Healthcare & Diagnostics',
   },
   {
     name: 'Fleet Buy',
-    discount: '5–10% discount',
+    discount: '5–10% off',
     category: 'Shopping & Retail',
   },
   {
     name: 'Adi International Hotel & Restaurant',
-    discount: '15% discount',
+    discount: '15% off',
     category: 'Hotel & Dining',
   },
   {
     name: 'Usha Silk',
-    discount: '20% discount',
+    discount: '20% off',
     category: 'Traditional & Silk Wear',
   },
   {
     name: 'Gleams',
-    discount: '10% discount',
+    discount: '10% off',
     category: 'Fashion & Apparel',
   },
   {
     name: 'Samiul Khan Makeover',
-    discount: '10% discount',
+    discount: '10% off',
     category: 'Grooming & Salon',
   },
 ]
@@ -246,22 +244,22 @@ export const FAQS = [
   {
     question: 'Is the steam bath facility really free?',
     answer:
-      'Yes! Fitness Zone Rajshahi offers free steam bath facilities at both branches. Fitness Zone is proudly the only gym in Rajshahi providing free steam bath facilities to its members.',
+      'Yes. Fitness Zone Rajshahi offers free steam bath facilities at both branches. Fitness Zone is the only gym in Rajshahi providing complimentary steam bath facilities to its members.',
   },
   {
     question: 'What is the monthly renewal policy after my package expires?',
     answer:
-      'After any membership package expires (1-month, 3-month, 6-month, or 12-month), the ongoing monthly renewal fee is simply BDT 1,000.',
+      'After any membership package expires (1-month, 3-month, 6-month, or 12-month), the ongoing monthly renewal fee is BDT 1,000.',
   },
   {
     question: 'Are there separate workout hours for female members?',
     answer:
-      'Yes, both branches have dedicated female-only hours. At New Market: 6:00 AM – 8:30 AM and 12:30 PM – 5:00 PM. At Bhadra: 11:00 AM – 5:00 PM. During these slots, access is exclusively for female members with dedicated privacy.',
+      'Yes, both branches have dedicated female-only hours. At New Market: 6:00 AM – 8:30 AM and 12:30 PM – 5:00 PM. At Bhadra: 11:00 AM – 5:00 PM. During these slots, access is exclusively for female members.',
   },
   {
     question: 'How do I claim discounts at the partner businesses?',
     answer:
-      'Simply show your active Fitness Zone Rajshahi membership card at any of our 8 participating partner businesses (Kazi Castle, Aurora, Ibn Sina, Fleet Buy, Adi International Hotel & Restaurant, Usha Silk, Gleams, Samiul Khan Makeover) to receive discounts ranging from 5% up to 50%.',
+      'Show your active Fitness Zone Rajshahi membership card at any of our 8 participating partner businesses (Kazi Castle, Aurora, Ibn Sina, Fleet Buy, Adi International Hotel & Restaurant, Usha Silk, Gleams, Samiul Khan Makeover) to receive discounts ranging from 5% up to 50%.',
   },
 ]
 
@@ -351,7 +349,7 @@ export default function Page() {
           })
         )
       } catch {
-        // Safe fallback if local storage is restricted
+        // Safe fallback if localStorage is unavailable
       }
 
       setAdmissionFormSubmitted(true)
@@ -373,179 +371,187 @@ export default function Page() {
 
   return (
     <main className="site-shell">
-      {/* SECTION 02: ANNOUNCEMENT BAR */}
-      <aside className="announcement-bar" aria-label="Important Announcement">
-        <div className="container announcement-inner">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span className="announcement-badge">
-              <Sparkles size={11} /> Dual-Branch Privilege
-            </span>
-            <span>
-              Admission at either branch grants workout access to <strong>BOTH</strong> branches!
-            </span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <span>Exclusive: Free Steam Bath Facilities at Both Branches</span>
-            <a
-              href="#pricing"
-              style={{
-                textDecoration: 'underline',
-                fontWeight: 700,
-                color: 'var(--brand-red, #EA1E29)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-              }}
-            >
-              View Rates <ArrowUpRight size={13} />
-            </a>
-          </div>
-        </div>
-      </aside>
-
-      {/* SECTION 01: STICKY HEADER & ACCESSIBLE NAVIGATION */}
+      {/* TOP NAVIGATION (3-ZONE CONTRACT) */}
       <header className="site-header">
         <div className="container nav">
           <BrandLogo variant="header" />
 
           <nav className={`nav-links ${mobileMenuOpen ? 'is-open' : ''}`} aria-label="Primary Navigation">
-            <a href="#branches" onClick={() => setMobileMenuOpen(false)}>Branches</a>
-            <a href="#pricing" onClick={() => setMobileMenuOpen(false)}>Memberships</a>
-            <a href="#schedule" onClick={() => setMobileMenuOpen(false)}>Schedule</a>
-            <a href="#benefits" onClick={() => setMobileMenuOpen(false)}>Steam Bath</a>
-            <a href="#discounts" onClick={() => setMobileMenuOpen(false)}>Discounts</a>
-            <a href="#faq" onClick={() => setMobileMenuOpen(false)}>FAQ</a>
-            <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
+            <a className="nav-link-item" href="#branches" onClick={() => setMobileMenuOpen(false)}>
+              Branches
+            </a>
+            <a className="nav-link-item" href="#pricing" onClick={() => setMobileMenuOpen(false)}>
+              Memberships
+            </a>
+            <a className="nav-link-item" href="#schedule" onClick={() => setMobileMenuOpen(false)}>
+              Schedule
+            </a>
+            <a className="nav-link-item" href="#benefits" onClick={() => setMobileMenuOpen(false)}>
+              Steam &amp; Perks
+            </a>
+            <a className="nav-link-item" href="#faq" onClick={() => setMobileMenuOpen(false)}>
+              FAQ
+            </a>
+          </nav>
+
+          <div className="header-cta-wrap">
             <button
               type="button"
-              className="nav-cta"
+              className="btn-primary btn-primary-sm"
               onClick={() => {
                 setMobileMenuOpen(false)
                 handleOpenAdmission('6-month', 'new-market')
               }}
             >
-              Take Admission <ArrowUpRight size={14} />
+              Take Admission <ArrowUpRight size={15} />
             </button>
-          </nav>
 
-          <button
-            type="button"
-            className="menu-toggle"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+            <button
+              type="button"
+              className="menu-toggle"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            >
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* SECTION 03: HERO SECTION */}
+      {/* HERO SECTION WITH ATHLETE PHOTOGRAPHY */}
       <section className="hero" id="top">
-        <div className="hero-image" aria-hidden="true" />
-        <div className="hero-overlay" />
-        <div className="hero-content container">
-          <p className="eyebrow light">
-            <span className="eyebrow-line" /> RAJSHAHI, BANGLADESH · NEW MARKET &amp; BHADRA <span className="eyebrow-line" />
-          </p>
-          <h1>
-            Fitness<br />
-            <em>redefined.</em>
-          </h1>
-          <p className="hero-copy">
-            Rajshahi&apos;s premier destination for strength, conditioning, and healthy living.
-            Join at either New Market or Bhadra and enjoy workout access at <strong>both branches</strong>,
-            complimentary steam bath facilities, and dedicated female-only hours.
-          </p>
-
-          <div className="hero-actions">
-            <button
-              type="button"
-              className="lime-button"
-              onClick={() => handleOpenAdmission('6-month', 'new-market')}
-            >
-              Take Admission Now <ArrowUpRight size={17} />
-            </button>
-            <a className="outline-button-light" href="#schedule">
-              Check Schedules <ArrowDownRight size={17} />
-            </a>
-          </div>
-
-          <div className="hero-badge-strip">
-            <div className="hero-badge-item">
-              <Check size={14} /> 1 Admission = Both Branches Access
-            </div>
-            <div className="hero-badge-item">
-              <Users2 size={14} /> Dedicated Female-Only Hours
-            </div>
-          </div>
+        <div className="hero-media-wrap">
+          <img
+            src="/images/hero-gym-boy.jpg"
+            alt="Athlete training with a barbell inside Fitness Zone Rajshahi"
+            referrerPolicy="no-referrer"
+            className="hero-media-img"
+          />
         </div>
-      </section>
+        <div className="hero-scrim" aria-hidden="true" />
 
-      {/* PROMINENT DUAL-BRANCH PRIVILEGE CALLOUT */}
-      <section className="dual-branch-strip" id="dual-branch">
-        <div className="container dual-branch-card">
-          <div>
-            <h3>
-              One Membership.<br />
-              <em>Two Strategic Branches.</em>
-            </h3>
-            <p>
-              {BUSINESS_INFO.dualBranchBenefit} Whether you are near New Market for shopping and work
-              or near Bhadra More for commuting and home, your Fitness Zone membership travels with you
-              freely across Rajshahi.
+        <div className="container hero-inner">
+          <div className="hero-text-col">
+            <div className="hero-kicker">
+              <span className="hero-kicker-accent">Rajshahi, Bangladesh</span>
+              <span aria-hidden="true">·</span>
+              <span>New Market &amp; Bhadra More</span>
+            </div>
+
+            <h1 className="hero-title">
+              Strength<br />
+              Redefined<span className="hero-title-accent">.</span>
+            </h1>
+
+            <p className="hero-copy">
+              Rajshahi&apos;s premier strength and conditioning club. Enroll at either New Market or Bhadra
+              and train freely across <strong>both branches</strong>, with complimentary steam bath
+              recovery and dedicated female-only workout hours.
             </p>
-            <a className="outline-button-light" href="#branches">
-              Explore Branch Locations <ArrowUpRight size={16} />
-            </a>
-          </div>
 
-          <div className="dual-branch-pills">
-            <div className="branch-mini-box">
-              <span className="branch-mini-tag">Branch 01</span>
-              <div className="branch-mini-title">New Market Branch</div>
-              <div className="branch-mini-addr">
-                3rd Floor, Bangali Bhoj Building, beside Nadia Furniture, next to P.G. Tower &amp; Theme Omar Plaza
-              </div>
+            <div className="hero-actions">
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => handleOpenAdmission('6-month', 'new-market')}
+              >
+                Take Admission <ArrowUpRight size={16} />
+              </button>
+              <a className="btn-secondary-light" href="#schedule">
+                View Schedules <ArrowDownRight size={16} />
+              </a>
             </div>
+          </div>
+        </div>
 
-            <div className="branch-mini-box">
-              <span className="branch-mini-tag">Branch 02</span>
-              <div className="branch-mini-title">Bhadra Branch</div>
-              <div className="branch-mini-addr">
-                Ismail Heights Building (Tasty Treat), Bhadra More, Rajshahi
-              </div>
+        <div className="hero-proof-bar">
+          <div className="container hero-proof-grid">
+            <div className="hero-proof-cell">
+              <div className="hero-proof-label">01 / Dual-Branch Access</div>
+              <div className="hero-proof-value">1 Admission, 2 Locations</div>
+              <div className="hero-proof-sub">Train at both New Market &amp; Bhadra branches</div>
+            </div>
+            <div className="hero-proof-cell">
+              <div className="hero-proof-label">02 / Recovery Exclusive</div>
+              <div className="hero-proof-value">Free Steam Bath</div>
+              <div className="hero-proof-sub">Only gym in Rajshahi offering complimentary steam</div>
+            </div>
+            <div className="hero-proof-cell">
+              <div className="hero-proof-label">03 / Dedicated Privacy</div>
+              <div className="hero-proof-value">Female-Only Hours</div>
+              <div className="hero-proof-sub">Exclusive daytime &amp; morning sessions at both clubs</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 08 / 02: BUSINESS LOCATIONS */}
-      <section className="branches-section container" id="branches">
-        <div className="section-heading">
+      {/* SECTION 01: DUAL-BRANCH FACILITY & LOCATIONS */}
+      <section className="section-band container" id="branches">
+        <div className="section-header-grid">
           <div>
-            <div className="section-kicker">
-              <span>01</span>
-              <span className="kicker-line" />
-              <span>FACILITIES IN RAJSHAHI</span>
-            </div>
-            <h2>
-              Two premium <em>locations.</em>
-            </h2>
+            <div className="section-index">01. Facilities in Rajshahi</div>
+            <h2 className="section-title">Two Strategic Branches.</h2>
           </div>
-          <p>
-            Both branches are equipped with modern strength gear, cardio lines, clean locker facilities,
-            and dedicated steam bath chambers.
+          <p className="section-lead">
+            {BUSINESS_INFO.dualBranchBenefit} Both locations feature calibrated free weights,
+            cardio lines, private locker rooms, and steam recovery chambers.
           </p>
+        </div>
+
+        <div className="facility-showcase-grid">
+          <div className="facility-photo-frame">
+            <img
+              src="/images/gym-strength-floor.jpg"
+              alt="Strength training floor with power racks and dumbbells at Fitness Zone Rajshahi"
+              referrerPolicy="no-referrer"
+              className="facility-photo-img"
+            />
+            <div className="facility-photo-caption">
+              Calibrated plates, squat racks, and dedicated conditioning zones across both Rajshahi locations.
+            </div>
+          </div>
+
+          <div className="dual-privilege-panel">
+            <div>
+              <div className="dual-privilege-kicker">Member Privilege</div>
+              <h3 className="dual-privilege-title">One Card. Both Clubs.</h3>
+              <p className="dual-privilege-copy">
+                Whether your day takes you near New Market for work and shopping or toward Bhadra More
+                on your commute, your active Fitness Zone membership unlocks full access at both venues
+                with zero transfer fees.
+              </p>
+              <button
+                type="button"
+                className="btn-secondary-light"
+                onClick={() => handleOpenAdmission('6-month', 'new-market')}
+              >
+                Claim Dual-Branch Access <ArrowUpRight size={15} />
+              </button>
+            </div>
+
+            <div className="dual-privilege-list">
+              <div>
+                <div className="dual-mini-title">New Market</div>
+                <div className="dual-mini-desc">3rd Floor, Bangali Bhoj Building</div>
+              </div>
+              <div>
+                <div className="dual-mini-title">Bhadra More</div>
+                <div className="dual-mini-desc">Ismail Heights Building (Tasty Treat)</div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="branch-grid">
           {BRANCHES.map((branch) => (
             <article className="branch-card" key={branch.id}>
               <div>
-                <span className="branch-badge">
-                  <MapPin size={12} /> {branch.name}
-                </span>
+                <div className="branch-meta">
+                  <span className="branch-meta-code">{branch.code}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{branch.name}</span>
+                </div>
                 <h3 className="branch-title">{branch.shortName}</h3>
                 <p className="branch-address">{branch.address}</p>
 
@@ -558,17 +564,17 @@ export default function Page() {
                 </ul>
               </div>
 
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+              <div className="branch-actions">
                 <button
                   type="button"
-                  className="lime-button"
+                  className="btn-primary btn-primary-sm"
                   onClick={() => handleOpenAdmission('6-month', branch.id)}
                 >
                   Join at {branch.shortName} <ArrowUpRight size={15} />
                 </button>
                 <button
                   type="button"
-                  className="outline-button"
+                  className="btn-secondary-dark"
                   onClick={() => {
                     setActiveBranchSchedule(branch.id as 'new-market' | 'bhadra')
                     const el = document.getElementById('schedule')
@@ -581,10 +587,9 @@ export default function Page() {
                   href={branch.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="outline-button"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                  className="btn-secondary-dark"
                 >
-                  Directions <ExternalLink size={13} />
+                  Directions <ExternalLink size={14} />
                 </a>
               </div>
             </article>
@@ -592,45 +597,36 @@ export default function Page() {
         </div>
       </section>
 
-      {/* SECTION 14 / 15: MEMBERSHIP PACKAGES AND PRICING */}
-      <section className="pricing-section container" id="pricing">
-        <div className="section-heading">
+      {/* SECTION 02: MEMBERSHIP PACKAGES & PRICING */}
+      <section className="section-band section-band-bordered container" id="pricing">
+        <div className="section-header-grid">
           <div>
-            <div className="section-kicker">
-              <span>02</span>
-              <span className="kicker-line" />
-              <span>TRANSPARENT ADMISSION &amp; PLANS</span>
-            </div>
-            <h2>
-              Membership <em>packages.</em>
-            </h2>
+            <div className="section-index">02. Admission &amp; Plans</div>
+            <h2 className="section-title">Transparent Pricing.</h2>
           </div>
           <div>
-            <p>
-              All prices are strictly in BDT. Every package includes dual-branch access across both New Market
-              and Bhadra, complimentary steam bath facilities, and local merchant discounts.
+            <p className="section-lead">
+              All rates are in BDT with zero hidden fees. Every membership grants full workout access at
+              both New Market and Bhadra, free steam bath facilities, and partner discounts.
             </p>
-            <a className="text-link" href="#schedule">
-              See workout timings before joining <ArrowUpRight size={15} />
+            <a className="text-link-inline" href="#schedule">
+              Review branch timings before joining <ArrowUpRight size={14} />
             </a>
           </div>
         </div>
 
-        {/* First 3 packages (1-Month, 3-Month, 6-Month with detailed breakdowns) */}
+        {/* 1-Month, 3-Month, 6-Month with exact verified breakdowns */}
         <div className="pricing-grid">
           {MEMBERSHIP_PACKAGES.slice(0, 3).map((pkg) => (
-            <div
-              className={`pricing-card ${pkg.featured ? 'featured' : ''}`}
-              key={pkg.id}
-            >
+            <div className={`pricing-card ${pkg.featured ? 'featured' : ''}`} key={pkg.id}>
               <div>
-                <div className="plan-header">
-                  <span className="plan-duration">{pkg.duration}</span>
-                  <h3 className="plan-name">{pkg.name}</h3>
-                  <p style={{ fontSize: '13px', opacity: 0.8, margin: 0 }}>
-                    {pkg.description}
-                  </p>
+                <div className="plan-kicker">
+                  <span>{pkg.duration}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className={pkg.featured ? 'plan-kicker-highlight' : ''}>{pkg.tag}</span>
                 </div>
+                <h3 className="plan-name">{pkg.name}</h3>
+                <p className="plan-desc">{pkg.description}</p>
 
                 <div className="plan-price-block">
                   <div className="plan-price-label">Total Package Price</div>
@@ -639,9 +635,7 @@ export default function Page() {
 
                 {pkg.breakdown && (
                   <div className="breakdown-box">
-                    <div style={{ fontWeight: 800, textTransform: 'uppercase', fontSize: '10px', letterSpacing: '.1em', marginBottom: '6px' }}>
-                      Exact Fee Breakdown
-                    </div>
+                    <div className="breakdown-heading">Exact Fee Breakdown</div>
                     {pkg.breakdown.map((item, idx) => (
                       <div className="breakdown-row" key={idx}>
                         <span>{item.label}</span>
@@ -654,7 +648,7 @@ export default function Page() {
                 <ul className="plan-features">
                   {pkg.features.map((feat, idx) => (
                     <li key={idx}>
-                      <Check size={16} /> <span>{feat}</span>
+                      <Check size={15} /> <span>{feat}</span>
                     </li>
                   ))}
                 </ul>
@@ -662,8 +656,8 @@ export default function Page() {
 
               <button
                 type="button"
-                className={pkg.featured ? 'lime-button' : 'outline-button'}
-                style={{ width: '100%', justifyContent: 'center' }}
+                className={pkg.featured ? 'btn-primary' : 'btn-secondary-dark'}
+                style={{ width: '100%' }}
                 onClick={() => handleOpenAdmission(pkg.id)}
               >
                 Choose {pkg.duration} ({pkg.totalPrice}) <ArrowUpRight size={15} />
@@ -672,18 +666,18 @@ export default function Page() {
           ))}
         </div>
 
-        {/* Long-term tiers: 12-Month & Lifetime (without invented breakdowns) */}
+        {/* 12-Month & Lifetime tiers */}
         <div className="pricing-grid-extended">
           {MEMBERSHIP_PACKAGES.slice(3).map((pkg) => (
             <div className="pricing-card" key={pkg.id}>
               <div>
-                <div className="plan-header">
-                  <span className="plan-duration">{pkg.duration}</span>
-                  <h3 className="plan-name">{pkg.name}</h3>
-                  <p style={{ fontSize: '13px', opacity: 0.8, margin: 0 }}>
-                    {pkg.description}
-                  </p>
+                <div className="plan-kicker">
+                  <span>{pkg.duration}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{pkg.tag}</span>
                 </div>
+                <h3 className="plan-name">{pkg.name}</h3>
+                <p className="plan-desc">{pkg.description}</p>
 
                 <div className="plan-price-block">
                   <div className="plan-price-label">Total Package Price</div>
@@ -693,7 +687,7 @@ export default function Page() {
                 <ul className="plan-features">
                   {pkg.features.map((feat, idx) => (
                     <li key={idx}>
-                      <Check size={16} /> <span>{feat}</span>
+                      <Check size={15} /> <span>{feat}</span>
                     </li>
                   ))}
                 </ul>
@@ -701,8 +695,8 @@ export default function Page() {
 
               <button
                 type="button"
-                className="outline-button"
-                style={{ width: '100%', justifyContent: 'center' }}
+                className="btn-secondary-dark"
+                style={{ width: '100%' }}
                 onClick={() => handleOpenAdmission(pkg.id)}
               >
                 Choose {pkg.name} ({pkg.totalPrice}) <ArrowUpRight size={15} />
@@ -711,36 +705,29 @@ export default function Page() {
           ))}
         </div>
 
-        {/* Monthly Renewal Policy Box */}
         <div className="renewal-notice-box">
           <div>
             <h4>Monthly Renewal Policy</h4>
             <p>{BUSINESS_INFO.monthlyRenewalPolicy}</p>
           </div>
-          <div className="renewal-badge">Renewal Fee: BDT 1,000 / Month</div>
+          <div className="renewal-rate">Renewal Fee: BDT 1,000 / Month</div>
         </div>
       </section>
 
-      {/* SECTION 09: WORKOUT SCHEDULE */}
-      <section className="schedule container" id="schedule">
-        <div className="section-heading schedule-heading">
+      {/* SECTION 03: WORKOUT SCHEDULES */}
+      <section className="section-band section-band-bordered container" id="schedule">
+        <div className="section-header-grid">
           <div>
-            <div className="section-kicker">
-              <span>03</span>
-              <span className="kicker-line" />
-              <span>HOURS OF OPERATION</span>
-            </div>
-            <h2>
-              Workout <em>schedules.</em>
-            </h2>
+            <div className="section-index">03. Hours of Operation</div>
+            <h2 className="section-title">Workout Schedules.</h2>
           </div>
-          <p>
-            Clearly separated by branch and gender access. Female members have dedicated exclusive slots
-            for maximum comfort and privacy, alongside flexible combined hours.
+          <p className="section-lead">
+            Separated by branch and access type. Female members enjoy dedicated private hours at both
+            locations alongside flexible combined training blocks.
           </p>
         </div>
 
-        {/* Branch Switcher Tabs */}
+        {/* Segmented Filter Control (no Sparkles icon) */}
         <div className="schedule-tabs-wrap" role="tablist" aria-label="Workout Schedule by Branch">
           <button
             type="button"
@@ -749,7 +736,7 @@ export default function Page() {
             className={`branch-tab-btn ${activeBranchSchedule === 'all' ? 'active' : ''}`}
             onClick={() => setActiveBranchSchedule('all')}
           >
-            <Sparkles size={14} /> Both Branches (All Timings)
+            All Branches
           </button>
           <button
             type="button"
@@ -758,7 +745,7 @@ export default function Page() {
             className={`branch-tab-btn ${activeBranchSchedule === 'new-market' ? 'active' : ''}`}
             onClick={() => setActiveBranchSchedule('new-market')}
           >
-            <MapPin size={14} /> New Market Branch
+            New Market Branch
           </button>
           <button
             type="button"
@@ -767,21 +754,16 @@ export default function Page() {
             className={`branch-tab-btn ${activeBranchSchedule === 'bhadra' ? 'active' : ''}`}
             onClick={() => setActiveBranchSchedule('bhadra')}
           >
-            <MapPin size={14} /> Bhadra Branch
+            Bhadra Branch
           </button>
         </div>
 
-        {/* Schedule Display Container */}
         <div>
-          {/* NEW MARKET BRANCH BLOCK */}
           {(activeBranchSchedule === 'all' || activeBranchSchedule === 'new-market') && (
             <div className="branch-schedule-block">
               <div className="branch-schedule-header">
                 <div className="branch-schedule-info">
-                  <h3>
-                    <MapPin size={18} style={{ color: 'var(--ink)' }} />
-                    New Market Branch — Verified Schedule
-                  </h3>
+                  <h3>New Market Branch Schedule</h3>
                   <p>
                     3rd Floor, Bangali Bhoj Building, beside Nadia Furniture, next to P.G. Tower &amp; Theme Omar Plaza
                   </p>
@@ -789,45 +771,38 @@ export default function Page() {
                 <div className="branch-schedule-actions">
                   <button
                     type="button"
-                    className="lime-button small-btn"
+                    className="btn-primary btn-primary-sm"
                     onClick={() => handleOpenAdmission('6-month', 'new-market')}
                   >
-                    Join at New Market <ArrowUpRight size={13} />
+                    Join New Market <ArrowUpRight size={14} />
                   </button>
                   <a
                     href={BRANCHES[0].mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="outline-button small-btn"
+                    className="btn-secondary-dark"
                   >
-                    <MapPin size={13} /> Maps
+                    <MapPin size={14} /> Maps
                   </a>
                   <a
                     href="https://wa.me/?text=Hello%20Fitness%20Zone%20Rajshahi%2C%20I%20would%20like%20to%20inquire%20about%20the%20New%20Market%20Branch%20schedule%20and%20admission."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="outline-button small-btn"
+                    className="btn-secondary-dark"
                   >
-                    <MessageCircle size={13} /> WhatsApp
+                    <MessageCircle size={14} /> WhatsApp
                   </a>
                 </div>
               </div>
 
               <div className="schedule-card-grid">
-                {/* Combined Hours */}
                 <div className="schedule-box">
                   <div className="schedule-box-header">
                     <div>
-                      <h4 style={{ margin: '0 0 4px', fontSize: '20px', fontWeight: 800 }}>
-                        Combined Hours
-                      </h4>
-                      <span style={{ fontSize: '12px', color: '#777971' }}>
-                        Male &amp; Female Members
-                      </span>
+                      <h4 className="schedule-box-title">Combined Hours</h4>
+                      <span className="schedule-box-sub">Male &amp; Female Members</span>
                     </div>
-                    <span className="schedule-type-badge combined">
-                      <Users2 size={13} /> Combined
-                    </span>
+                    <span className="schedule-type-label">Combined</span>
                   </div>
 
                   <div>
@@ -835,35 +810,28 @@ export default function Page() {
                       <div className="slot-row" key={idx}>
                         <span className="slot-period">{slot.period}</span>
                         <span className="slot-time">
-                          <Clock3 size={15} /> {slot.time}
+                          <Clock3 size={14} /> {slot.time}
                         </span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* Female-Only Hours */}
-                <div className="schedule-box" style={{ borderLeft: '4px solid #a21b5e' }}>
+                <div className="schedule-box female-box">
                   <div className="schedule-box-header">
                     <div>
-                      <h4 style={{ margin: '0 0 4px', fontSize: '20px', fontWeight: 800, color: '#a21b5e' }}>
-                        Female-Only Hours
-                      </h4>
-                      <span style={{ fontSize: '12px', color: '#777971' }}>
-                        Exclusive access for female members
-                      </span>
+                      <h4 className="schedule-box-title">Female-Only Hours</h4>
+                      <span className="schedule-box-sub">Exclusive access for female members</span>
                     </div>
-                    <span className="schedule-type-badge female">
-                      Women Only
-                    </span>
+                    <span className="schedule-type-label">Women Only</span>
                   </div>
 
                   <div>
                     {SCHEDULES['new-market'].femaleOnly.map((slot, idx) => (
                       <div className="slot-row" key={idx}>
                         <span className="slot-period">{slot.period}</span>
-                        <span className="slot-time" style={{ color: '#a21b5e' }}>
-                          <Clock3 size={15} /> {slot.time}
+                        <span className="slot-time">
+                          <Clock3 size={14} /> {slot.time}
                         </span>
                       </div>
                     ))}
@@ -873,97 +841,77 @@ export default function Page() {
             </div>
           )}
 
-          {/* BHADRA BRANCH BLOCK */}
           {(activeBranchSchedule === 'all' || activeBranchSchedule === 'bhadra') && (
             <div className="branch-schedule-block">
               <div className="branch-schedule-header">
                 <div className="branch-schedule-info">
-                  <h3>
-                    <MapPin size={18} style={{ color: 'var(--ink)' }} />
-                    Bhadra Branch — Verified Schedule
-                  </h3>
-                  <p>
-                    Ismail Heights Building (Tasty Treat), Bhadra More, Rajshahi
-                  </p>
+                  <h3>Bhadra Branch Schedule</h3>
+                  <p>Ismail Heights Building (Tasty Treat), Bhadra More, Rajshahi</p>
                 </div>
                 <div className="branch-schedule-actions">
                   <button
                     type="button"
-                    className="lime-button small-btn"
+                    className="btn-primary btn-primary-sm"
                     onClick={() => handleOpenAdmission('6-month', 'bhadra')}
                   >
-                    Join at Bhadra More <ArrowUpRight size={13} />
+                    Join Bhadra More <ArrowUpRight size={14} />
                   </button>
                   <a
                     href={BRANCHES[1].mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="outline-button small-btn"
+                    className="btn-secondary-dark"
                   >
-                    <MapPin size={13} /> Maps
+                    <MapPin size={14} /> Maps
                   </a>
                   <a
                     href="https://wa.me/?text=Hello%20Fitness%20Zone%20Rajshahi%2C%20I%20would%20like%20to%20inquire%20about%20the%20Bhadra%20Branch%20schedule%20and%20admission."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="outline-button small-btn"
+                    className="btn-secondary-dark"
                   >
-                    <MessageCircle size={13} /> WhatsApp
+                    <MessageCircle size={14} /> WhatsApp
                   </a>
                 </div>
               </div>
 
               <div className="schedule-card-grid">
-                {/* Combined Hours */}
                 <div className="schedule-box">
                   <div className="schedule-box-header">
                     <div>
-                      <h4 style={{ margin: '0 0 4px', fontSize: '20px', fontWeight: 800 }}>
-                        Combined Hours
-                      </h4>
-                      <span style={{ fontSize: '12px', color: '#777971' }}>
-                        Male &amp; Female Members
-                      </span>
+                      <h4 className="schedule-box-title">Combined Hours</h4>
+                      <span className="schedule-box-sub">Male &amp; Female Members</span>
                     </div>
-                    <span className="schedule-type-badge combined">
-                      <Users2 size={13} /> Combined
-                    </span>
+                    <span className="schedule-type-label">Combined</span>
                   </div>
 
                   <div>
-                    {SCHEDULES['bhadra'].combined.map((slot, idx) => (
+                    {SCHEDULES.bhadra.combined.map((slot, idx) => (
                       <div className="slot-row" key={idx}>
                         <span className="slot-period">{slot.period}</span>
                         <span className="slot-time">
-                          <Clock3 size={15} /> {slot.time}
+                          <Clock3 size={14} /> {slot.time}
                         </span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* Female-Only Hours */}
-                <div className="schedule-box" style={{ borderLeft: '4px solid #a21b5e' }}>
+                <div className="schedule-box female-box">
                   <div className="schedule-box-header">
                     <div>
-                      <h4 style={{ margin: '0 0 4px', fontSize: '20px', fontWeight: 800, color: '#a21b5e' }}>
-                        Female-Only Hours
-                      </h4>
-                      <span style={{ fontSize: '12px', color: '#777971' }}>
-                        Continuous daytime dedicated session
-                      </span>
+                      <h4 className="schedule-box-title">Female-Only Hours</h4>
+                      <span className="schedule-box-sub">Continuous daytime dedicated session</span>
                     </div>
-                    <span className="schedule-type-badge female">
-                      Women Only
-                    </span>
+                    <span className="schedule-type-label">Women Only</span>
                   </div>
 
                   <div>
-                    {SCHEDULES['bhadra'].femaleOnly.map((slot, idx) => (
+                    {SCHEDULES.bhadra.femaleOnly.map((slot, idx) => (
                       <div className="slot-row" key={idx}>
                         <span className="slot-period">{slot.period}</span>
-                        <span className="slot-time" style={{ color: '#a21b5e' }}>
-                          <Clock3 size={15} /> {slot.time}
+                        <span className="slot-time">
+                          <Clock3 size={14} /> {slot.time}
                         </span>
                       </div>
                     ))}
@@ -975,37 +923,48 @@ export default function Page() {
         </div>
       </section>
 
-      {/* SECTION 05 / 07: BENEFITS & FREE STEAM BATH FACILITY */}
-      <section className="benefits-section container" id="benefits">
-        {/* Steam Bath Spotlight Card */}
+      {/* SECTION 04: FREE STEAM BATH & LOCAL MERCHANT DISCOUNTS */}
+      <section className="section-band section-band-bordered container" id="benefits">
         <div className="steam-spotlight">
-          <div className="steam-inner">
-            <div>
-              <h3>
-                Free Steam Bath.<br />
-                <em>At Both Branches.</em>
-              </h3>
-              <p>
-                Fitness Zone Rajshahi offers free steam bath facilities at both branches.
-                Fitness Zone states that it is the <strong>only gym in Rajshahi offering free steam bath facilities</strong>.
-                Speed up muscle recovery, cleanse your skin, and unwind after demanding workouts.
-              </p>
+          <div className="steam-copy-col">
+            <div className="steam-kicker">04. Complimentary Recovery</div>
+            <h2 className="steam-title">Free Steam Bath at Both Branches.</h2>
+            <p className="steam-desc">
+              {BUSINESS_INFO.steamBathHighlight} Speed up muscle recovery, reduce soreness, and unwind
+              after intense training sessions at zero extra charge.
+            </p>
+
+            <div className="steam-highlights-row">
+              <div>
+                <div className="steam-stat-val">BDT 0</div>
+                <div className="steam-stat-label">Included with every active plan</div>
+              </div>
+              <div>
+                <div className="steam-stat-val">Both Clubs</div>
+                <div className="steam-stat-label">Available at New Market &amp; Bhadra</div>
+              </div>
             </div>
+          </div>
+
+          <div className="steam-media-col">
+            <img
+              src="/images/steam-bath-recovery.jpg"
+              alt="Cedarwood and basalt stone steam bath recovery suite at Fitness Zone Rajshahi"
+              referrerPolicy="no-referrer"
+              className="steam-media-img"
+            />
           </div>
         </div>
 
-        {/* SECTION 05: MEMBERSHIP CARD DISCOUNTS */}
         <div id="discounts">
-          <div className="discounts-heading">
-            <div className="section-kicker">
-              <span>04</span>
-              <span className="kicker-line" />
-              <span>LOCAL MERCHANT PARTNERS</span>
+          <div className="discounts-header">
+            <div>
+              <div className="section-index">04B. Member Card Privileges</div>
+              <h3 className="discounts-title">8 Local Partner Discounts</h3>
             </div>
-            <h3>Membership Card Discounts</h3>
-            <p>
-              Members receive these exclusive discounts simply by showing their official Fitness Zone membership card
-              at participating businesses across Rajshahi.
+            <p className="discounts-sub">
+              Present your active Fitness Zone Rajshahi membership card at any participating partner below
+              to receive instant member savings.
             </p>
           </div>
 
@@ -1013,18 +972,12 @@ export default function Page() {
             {DISCOUNT_PARTNERS.map((partner, idx) => (
               <div className="discount-card" key={idx}>
                 <div>
-                  <span style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '.12em', color: '#777971', fontWeight: 700 }}>
-                    {partner.category}
-                  </span>
+                  <div className="discount-category">{partner.category}</div>
                   <h4 className="discount-partner-name">{partner.name}</h4>
                 </div>
                 <div>
-                  <div className="discount-percent-badge">
-                    <Percent size={14} /> {partner.discount}
-                  </div>
-                  <div className="discount-notice">
-                    Present Fitness Zone card at checkout
-                  </div>
+                  <div className="discount-value">{partner.discount}</div>
+                  <div className="discount-notice">Show membership card at checkout</div>
                 </div>
               </div>
             ))}
@@ -1032,27 +985,22 @@ export default function Page() {
         </div>
       </section>
 
-      {/* SECTION 17: FAQ SECTION */}
-      <section className="faq-section container" id="faq">
-        <div className="section-heading">
+      {/* SECTION 05: FAQ */}
+      <section className="section-band section-band-bordered container" id="faq">
+        <div className="section-header-grid">
           <div>
-            <div className="section-kicker">
-              <span>05</span>
-              <span className="kicker-line" />
-              <span>FREQUENTLY ASKED QUESTIONS</span>
-            </div>
-            <h2>
-              Everything you need <em>to know.</em>
-            </h2>
+            <div className="section-index">05. Frequently Asked Questions</div>
+            <h2 className="section-title">Everything You Need to Know.</h2>
           </div>
-          <p>
-            Clear answers about dual-branch workouts, admission pricing, renewal policies, and steam bath access.
+          <p className="section-lead">
+            Direct answers on dual-branch access, BDT membership pricing, monthly renewals, steam bath
+            availability, and female-only sessions.
           </p>
         </div>
 
-        <div className="faq-grid">
+        <div className="faq-list">
           {FAQS.map((faq, idx) => (
-            <div className="faq-card" key={idx}>
+            <div className="faq-item" key={idx}>
               <button
                 type="button"
                 className="faq-question-btn"
@@ -1062,7 +1010,7 @@ export default function Page() {
                 id={`faq-header-${idx}`}
               >
                 <span>{faq.question}</span>
-                <span style={{ fontSize: '20px', lineHeight: 1 }}>
+                <span className="faq-toggle-symbol" aria-hidden="true">
                   {openFaq === idx ? '−' : '+'}
                 </span>
               </button>
@@ -1081,45 +1029,41 @@ export default function Page() {
         </div>
       </section>
 
-      {/* SECTION 18 / 19: FINAL CTA SECTION */}
+      {/* FINAL CONVERSION BAND */}
       <section className="join-section" id="join">
-        <div className="join-content container">
-          <p className="eyebrow light">
-            <span className="eyebrow-line" /> RAJSHAHI&apos;S DUAL-BRANCH FITNESS COMMUNITY
-          </p>
-          <h2>
-            Ready to train<br />
-            <em>at both branches?</em>
-          </h2>
-          <p className="join-copy">
-            Start at New Market or Bhadra. Train at both. Enjoy Rajshahi&apos;s only complimentary steam bath
-            facilities and dedicated female-only hours.
-          </p>
+        <div className="container join-grid">
+          <div>
+            <div className="dual-privilege-kicker">Rajshahi Dual-Branch Fitness</div>
+            <h2 className="join-title">Ready to Train at Both Branches?</h2>
+            <p className="join-copy">
+              Take admission at New Market or Bhadra and work out across both clubs, with complimentary
+              steam bath recovery and dedicated female-only workout hours.
+            </p>
+          </div>
 
-          <div style={{ display: 'flex', gap: '14px', marginTop: '30px', flexWrap: 'wrap' }}>
+          <div className="join-actions">
             <button
               type="button"
-              className="lime-button"
+              className="btn-primary"
               onClick={() => handleOpenAdmission('6-month', 'new-market')}
             >
-              Get Your Admission <ArrowUpRight size={17} />
+              Take Admission <ArrowUpRight size={16} />
             </button>
-            <a className="outline-button-light" href="#pricing">
-              Review Pricing (BDT) <ArrowUpRight size={17} />
+            <a className="btn-secondary-light" href="#pricing">
+              Compare Plans (BDT) <ArrowUpRight size={16} />
             </a>
           </div>
         </div>
-        <div className="join-mark">FZ<span>×</span></div>
       </section>
 
-      {/* SECTION 20: FOOTER */}
+      {/* FOOTER */}
       <footer id="contact">
         <div className="container footer-top">
           <div className="footer-brand">
-            <BrandLogo variant="footer" className="footer-brand-logo" />
+            <BrandLogo variant="footer" />
             <p>
-              Premier fitness club in Rajshahi. One membership grants full workout privileges across both New Market
-              and Bhadra branches, with free steam bath facilities.
+              Premier dual-branch strength and fitness club in Rajshahi. One membership unlocks both New
+              Market and Bhadra branches with complimentary steam bath facilities.
             </p>
           </div>
 
@@ -1128,14 +1072,16 @@ export default function Page() {
             <div className="footer-branch-item">
               <strong>3rd Floor, Bangali Bhoj Building</strong>
               Beside Nadia Furniture, next to P.G. Tower &amp; Theme Omar Plaza, New Market, Rajshahi, Bangladesh.
-              <a
-                href={BRANCHES[0].mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-map-link"
-              >
-                <MapPin size={12} /> Open in Google Maps <ArrowUpRight size={12} />
-              </a>
+              <div>
+                <a
+                  href={BRANCHES[0].mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-map-link"
+                >
+                  <MapPin size={13} /> Open in Google Maps <ArrowUpRight size={12} />
+                </a>
+              </div>
             </div>
           </div>
 
@@ -1144,26 +1090,28 @@ export default function Page() {
             <div className="footer-branch-item">
               <strong>Ismail Heights Building</strong>
               Tasty Treat, Bhadra More, Rajshahi, Bangladesh.
-              <a
-                href={BRANCHES[1].mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-map-link"
-              >
-                <MapPin size={12} /> Open in Google Maps <ArrowUpRight size={12} />
-              </a>
+              <div>
+                <a
+                  href={BRANCHES[1].mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-map-link"
+                >
+                  <MapPin size={13} /> Open in Google Maps <ArrowUpRight size={12} />
+                </a>
+              </div>
             </div>
           </div>
 
           <div className="footer-col">
-            <h5>Quick Navigation</h5>
+            <h5>Navigation</h5>
             <ul>
               <li><a href="#branches">Our Branches</a></li>
               <li><a href="#pricing">Memberships &amp; Pricing</a></li>
               <li><a href="#schedule">Workout Schedule</a></li>
               <li><a href="#benefits">Free Steam Bath</a></li>
               <li><a href="#discounts">Partner Discounts</a></li>
-              <li><a href="#faq">Questions &amp; Answers</a></li>
+              <li><a href="#faq">FAQ</a></li>
               <li>
                 <a
                   href="https://wa.me/?text=Hello%20Fitness%20Zone%20Rajshahi%2C%20I%20would%20like%20to%20inquire%20about%20gym%20admission."
@@ -1171,7 +1119,7 @@ export default function Page() {
                   rel="noopener noreferrer"
                   className="footer-contact-link"
                 >
-                  <MessageCircle size={13} style={{ color: 'var(--brand-red, #EA1E29)' }} /> WhatsApp Desk
+                  <MessageCircle size={14} style={{ color: 'var(--brand-red)' }} /> WhatsApp Desk
                 </a>
               </li>
             </ul>
@@ -1180,8 +1128,18 @@ export default function Page() {
 
         <div className="container footer-bottom">
           <span>© 2026 Fitness Zone Rajshahi. All rights reserved.</span>
-          <span>Dual Branch Access: New Market &amp; Bhadra More · Rajshahi, Bangladesh</span>
-          <span>Only Gym in Rajshahi with Free Steam Bath Facilities</span>
+          <span>New Market &amp; Bhadra More · Rajshahi, Bangladesh</span>
+          <span>
+            Made by{' '}
+            <a
+              href="https://floraxen-labs.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: '#ffffff', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}
+            >
+              Floraxen Labs
+            </a>
+          </span>
         </div>
       </footer>
 
@@ -1201,20 +1159,31 @@ export default function Page() {
               onClick={() => setIsModalOpen(false)}
               aria-label="Close dialog"
             >
-              <X size={22} />
+              <X size={18} />
             </button>
 
             {!admissionFormSubmitted ? (
               <div>
-                <BrandLogo variant="modal" linkToTop={false} className="modal-brand-badge" />
-                <span className="section-kicker" style={{ marginBottom: '8px' }}>
-                  <span>ADMISSION INQUIRY</span>
-                </span>
-                <h3 id="modal-title" style={{ fontSize: '26px', fontWeight: 900, margin: '6px 0 12px', letterSpacing: '-.04em' }}>
+                <div style={{ marginBottom: '18px' }}>
+                  <BrandLogo variant="modal" linkToTop={false} />
+                </div>
+
+                <div className="section-index">Admission Inquiry</div>
+                <h3
+                  id="modal-title"
+                  style={{
+                    fontFamily: 'var(--font-display), sans-serif',
+                    fontSize: '30px',
+                    fontWeight: 800,
+                    textTransform: 'uppercase',
+                    margin: '0 0 8px',
+                    lineHeight: 1,
+                  }}
+                >
                   Join Fitness Zone Rajshahi
                 </h3>
-                <p style={{ fontSize: '13px', color: '#555750', marginBottom: '20px', lineHeight: 1.5 }}>
-                  Select your package and preferred primary branch. Remember: admission at either branch allows you to work out at <strong>BOTH</strong> branches!
+                <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '20px', lineHeight: 1.5 }}>
+                  Admission at either branch grants workout access at <strong>both</strong> branches.
                 </p>
 
                 {submitError && (
@@ -1278,9 +1247,7 @@ export default function Page() {
 
                   {currentPlanObj.breakdown && (
                     <div className="breakdown-box" style={{ marginBottom: '16px' }}>
-                      <div style={{ fontWeight: 800, fontSize: '10px', textTransform: 'uppercase', marginBottom: '4px' }}>
-                        Selected Package Breakdown
-                      </div>
+                      <div className="breakdown-heading">Selected Package Breakdown</div>
                       {currentPlanObj.breakdown.map((item, idx) => (
                         <div className="breakdown-row" key={idx}>
                           <span>{item.label}</span>
@@ -1322,22 +1289,31 @@ export default function Page() {
                     />
                   </div>
 
-                  <div style={{ background: '#e5e3dd', padding: '14px 18px', fontSize: '12px', marginBottom: '20px', borderRadius: '14px', border: '1px solid rgba(23,24,23,0.08)' }}>
+                  <div
+                    style={{
+                      background: 'var(--paper-elevated)',
+                      padding: '14px 16px',
+                      fontSize: '13px',
+                      marginBottom: '20px',
+                      borderRadius: '8px',
+                      border: '1px solid var(--line)',
+                    }}
+                  >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span>Total Amount Payable:</span>
-                      <strong style={{ fontSize: '18px', fontWeight: 900 }}>
+                      <span>Total Amount Payable</span>
+                      <strong className="font-mono-tabular" style={{ fontSize: '18px' }}>
                         {currentPlanObj.totalPrice}
                       </strong>
                     </div>
-                    <div style={{ fontSize: '11px', color: '#686a64', marginTop: '4px' }}>
+                    <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>
                       Includes dual-branch access and free steam bath facilities.
                     </div>
                   </div>
 
                   <button
                     type="submit"
-                    className="lime-button"
-                    style={{ width: '100%', justifyContent: 'center' }}
+                    className="btn-primary"
+                    style={{ width: '100%' }}
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (
@@ -1353,65 +1329,70 @@ export default function Page() {
                 </form>
               </div>
             ) : (
-              <div style={{ textAlign: 'center', padding: '16px 0' }}>
-                <BrandLogo variant="compact" linkToTop={false} className="modal-receipt-logo" />
+              <div style={{ textAlign: 'center', padding: '12px 0' }}>
                 <div
                   style={{
-                    width: '56px',
-                    height: '56px',
+                    width: '48px',
+                    height: '48px',
                     borderRadius: '50%',
-                    background: 'var(--brand-red, #EA1E29)',
+                    background: 'var(--brand-red)',
                     color: '#ffffff',
                     display: 'grid',
                     placeItems: 'center',
-                    margin: '0 auto 18px',
-                    boxShadow: '0 4px 14px rgba(234, 30, 41, 0.35)',
+                    margin: '0 auto 16px',
                   }}
                 >
-                  <Check size={30} />
+                  <Check size={24} />
                 </div>
-                <h3 style={{ fontSize: '24px', fontWeight: 900, marginBottom: '8px' }}>
-                  Admission Request Received!
+
+                <h3
+                  style={{
+                    fontFamily: 'var(--font-display), sans-serif',
+                    fontSize: '28px',
+                    fontWeight: 800,
+                    textTransform: 'uppercase',
+                    margin: '0 0 8px',
+                  }}
+                >
+                  Admission Request Received
                 </h3>
+
                 {admissionReceipt && (
                   <div
+                    className="font-mono-tabular"
                     style={{
-                      display: 'inline-block',
-                      background: 'rgba(23,24,23,0.08)',
-                      padding: '4px 14px',
-                      borderRadius: '9999px',
-                      fontSize: '11px',
-                      fontWeight: 800,
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      color: 'var(--muted)',
                       marginBottom: '16px',
-                      letterSpacing: '.06em',
                     }}
                   >
-                    REF ID: {admissionReceipt.id}
+                    Reference ID: {admissionReceipt.id}
                   </div>
                 )}
-                <p style={{ fontSize: '14px', color: '#555750', lineHeight: 1.6, marginBottom: '20px' }}>
-                  Thank you, <strong>{applicantName || 'Member'}</strong>. Your admission request for the{' '}
-                  <strong>{currentPlanObj.name}</strong> ({currentPlanObj.totalPrice}) at{' '}
-                  <strong>{currentBranchObj.name}</strong> has been recorded.
+
+                <p style={{ fontSize: '14px', color: 'var(--muted)', lineHeight: 1.6, marginBottom: '20px' }}>
+                  Thank you, <strong style={{ color: 'var(--ink)' }}>{applicantName || 'Member'}</strong>. Your
+                  admission request for the <strong style={{ color: 'var(--ink)' }}>{currentPlanObj.name}</strong>{' '}
+                  ({currentPlanObj.totalPrice}) at{' '}
+                  <strong style={{ color: 'var(--ink)' }}>{currentBranchObj.name}</strong> has been recorded.
                 </p>
 
                 <div
                   style={{
-                    background: '#fff',
-                    border: '1px solid rgba(23,24,23,0.12)',
-                    borderRadius: '16px',
-                    padding: '18px 20px',
+                    background: 'var(--paper-elevated)',
+                    border: '1px solid var(--line)',
+                    borderRadius: '8px',
+                    padding: '16px',
                     textAlign: 'left',
                     fontSize: '13px',
                     marginBottom: '20px',
-                    boxShadow: '0 4px 16px rgba(0,0,0,0.04)',
                   }}
                 >
-                  <div style={{ fontWeight: 800, marginBottom: '6px' }}>
-                    Card Pickup &amp; Orientation:
-                  </div>
-                  <div style={{ color: '#44463f', lineHeight: 1.5 }}>
-                    Visit the <strong>{currentBranchObj.name}</strong> ({currentBranchObj.floor}) to collect your membership card and activate your dual-branch access.
+                  <div style={{ fontWeight: 700, marginBottom: '4px' }}>Card Pickup &amp; Orientation</div>
+                  <div style={{ color: 'var(--muted)', lineHeight: 1.5 }}>
+                    Visit the <strong>{currentBranchObj.name}</strong> ({currentBranchObj.floor}) to collect your
+                    membership card and activate your dual-branch access.
                   </div>
                 </div>
 
@@ -1421,8 +1402,8 @@ export default function Page() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="lime-button"
-                  style={{ width: '100%', justifyContent: 'center', marginBottom: '12px', textDecoration: 'none' }}
+                  className="btn-primary"
+                  style={{ width: '100%', marginBottom: '12px' }}
                 >
                   <MessageCircle size={16} /> Confirm on WhatsApp <ExternalLink size={14} />
                 </a>
@@ -1430,16 +1411,16 @@ export default function Page() {
                 <div style={{ display: 'flex', gap: '10px' }}>
                   <button
                     type="button"
-                    className="outline-button"
-                    style={{ flex: 1, justifyContent: 'center' }}
+                    className="btn-secondary-dark"
+                    style={{ flex: 1 }}
                     onClick={handleResetAdmissionForm}
                   >
                     Select Another Plan
                   </button>
                   <button
                     type="button"
-                    className="outline-button"
-                    style={{ flex: 1, justifyContent: 'center', background: 'var(--ink)', color: '#fff' }}
+                    className="btn-secondary-dark"
+                    style={{ flex: 1, background: 'var(--ink)', color: '#ffffff', borderColor: 'var(--ink)' }}
                     onClick={() => setIsModalOpen(false)}
                   >
                     Done
@@ -1450,28 +1431,6 @@ export default function Page() {
           </div>
         </div>
       )}
-
-      {/* FLOATING ACTION BAR FOR QUICK ADMISSION */}
-      <aside className="floating-bottom-bar" aria-label="Quick admission action">
-        <div className="floating-content">
-          <div className="floating-text">
-            <Sparkles size={14} className="floating-icon" />
-            <span>Admission Open: <strong>1 Membership = Both Branches</strong></span>
-          </div>
-          <div className="floating-actions">
-            <a className="floating-link" href="#schedule">
-              Schedule
-            </a>
-            <button
-              type="button"
-              className="lime-button floating-btn"
-              onClick={() => handleOpenAdmission('6-month', 'new-market')}
-            >
-              Get Admission <ArrowUpRight size={14} />
-            </button>
-          </div>
-        </div>
-      </aside>
     </main>
   )
 }
